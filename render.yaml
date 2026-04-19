@@ -1,0 +1,22 @@
+services:
+  - type: worker
+    name: tg-bot-reminders
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    autoDeploy: true
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: DATABASE_URL
+        value: sqlite+aiosqlite:////app/data/bot.db
+      - key: DEFAULT_LOCALE
+        value: ru
+      - key: DEFAULT_TIMEZONE
+        value: UTC
+      - key: LOG_LEVEL
+        value: INFO
+    disk:
+      name: bot-data
+      mountPath: /app/data
+      sizeGB: 1
